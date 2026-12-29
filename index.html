@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="أداة عربية بسيطة لتشخيص مشاكل تركيب TensorPass AI Connect وإعداد تقرير دعم واضح.">
+  <title>إصلاح AI Connect | TensorPass</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#main" data-i18n-aria="brandAria" aria-label="TensorPass AI Connect — أداة الإصلاح">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>
+          <strong>AI Connect</strong>
+          <small data-i18n="brandSmall">إصلاح التركيب بالعربي</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <div class="language-toggle" role="group" data-i18n-aria="languageAria" aria-label="اختيار اللغة">
+          <button type="button" data-language="ar" aria-pressed="true">AR</button>
+          <button type="button" data-language="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="docs-link" href="https://tensorpass.app/docs/modules/web-components" rel="noopener noreferrer" data-i18n="docs">توثيق TensorPass</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="shell page">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow" data-i18n="eyebrow">لأصحاب المواقع</p>
+      <h1 id="page-title" data-i18n="title">الشات ما شغال؟ نصلحو خطوة خطوة</h1>
+      <p class="lead" data-i18n="lead">اختر المشكلة، جرّب الفحوصات بالترتيب، وفي النهاية خذ تقريراً واضحاً ترسله للدعم إذا استمرت المشكلة.</p>
+      <div class="signal-rail" aria-hidden="true">
+        <span class="signal-node signal-node-start"></span>
+        <span class="signal-line"></span>
+        <span class="signal-node signal-node-check"></span>
+        <span class="signal-line"></span>
+        <span class="signal-node signal-node-end"></span>
+      </div>
+      <div class="chat-status" aria-labelledby="chat-status-title">
+        <span class="status-dot" id="chat-status-dot" aria-hidden="true"></span>
+        <strong id="chat-status-title" data-i18n="chatStatusTitle">حالة الشات:</strong>
+        <span id="chat-status" data-i18n="chatChecking">جارٍ فحص إعداد Site Key…</span>
+      </div>
+    </section>
+
+    <nav class="stepper" data-i18n-aria="stepperAria" aria-label="مراحل التشخيص">
+      <ol>
+        <li><button type="button" class="stage-tab" data-stage-target="1" aria-current="step"><span class="stage-number">1</span><span><strong data-i18n="stage1">اختر المشكلة</strong><small data-i18n="stage1Small">شنو الحاصل؟</small></span></button></li>
+        <li><button type="button" class="stage-tab" data-stage-target="2"><span class="stage-number">2</span><span><strong data-i18n="stage2">جرّب الفحوصات</strong><small data-i18n="stage2Small">واحدة واحدة</small></span></button></li>
+        <li><button type="button" class="stage-tab" data-stage-target="3"><span class="stage-number">3</span><span><strong data-i18n="stage3">خذ التقرير</strong><small data-i18n="stage3Small">انسخه أو نزّله</small></span></button></li>
+      </ol>
+    </nav>
+
+    <section id="troubleshooter" class="stage-panel" data-stage="1" aria-labelledby="choose-title">
+      <div class="stage-heading">
+        <p class="stage-kicker" data-i18n="stage1Kicker">المرحلة 1 من 3</p>
+        <h2 id="choose-title" data-i18n="chooseTitle">شنو المشكلة الأقرب لما تراه؟</h2>
+        <p data-i18n="chooseText">اضغط مشكلة واحدة. حنعرض فحوصاتها فقط، بدون بقية الصفحة.</p>
+      </div>
+      <div id="topic-grid" class="topic-grid" role="listbox" data-i18n-aria="topicsAria" aria-label="مشاكل AI Connect"></div>
+      <p class="privacy-line"><strong data-i18n="privacyTitle">خصوصية:</strong> <span data-i18n="privacyText">لا تكتب كلمة سر أو مفتاح API خاصاً. كل شيء هنا يبقى على جهازك.</span></p>
+    </section>
+
+    <section class="stage-panel" data-stage="2" aria-labelledby="topic-title" hidden>
+      <div class="selected-summary">
+        <div>
+          <p class="stage-kicker"><span data-i18n="stage2Kicker">المرحلة 2 من 3</span> · <span id="topic-category">تشخيص</span></p>
+          <h2 id="topic-title" data-i18n="chooseFirst">اختر مشكلة للبدء</h2>
+          <p id="topic-severity" class="selected-note">—</p>
+        </div>
+        <button type="button" class="button secondary" data-stage-target="1" data-i18n="changeProblem">غيّر المشكلة</button>
+      </div>
+      <details class="quiet-details">
+        <summary data-i18n="symptomsSummary">هل هذه أعراض مشكلتك؟</summary>
+        <ul id="topic-symptoms" class="symptom-list"></ul>
+      </details>
+      <section class="checks" aria-labelledby="steps-title">
+        <div class="checks-heading">
+          <div>
+            <h3 id="steps-title" data-i18n="stepsTitle">جرّب الفحوصات بالترتيب</h3>
+            <p data-i18n="stepsText">علّم على كل فحص بعد تجربته. ما لازم تكملها كلها قبل أخذ التقرير.</p>
+          </div>
+          <p class="progress-text"><span id="progress-text">0 من 0</span> <span data-i18n="completed">مكتملة</span></p>
+        </div>
+        <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+        <ol id="topic-steps" class="steps"></ol>
+      </section>
+      <div class="outcome-grid">
+        <section class="outcome" aria-labelledby="expected-title"><h3 id="expected-title" data-i18n="expectedTitle">إذا نجح الإصلاح</h3><p id="topic-expected"></p></section>
+        <section class="outcome warning" aria-labelledby="escalate-title"><h3 id="escalate-title" data-i18n="escalateTitle">إذا استمرت المشكلة</h3><p id="topic-escalate"></p></section>
+      </div>
+      <div class="stage-actions">
+        <button type="button" class="button secondary" data-stage-target="1" data-i18n="backProblems">رجوع للمشاكل</button>
+        <button type="button" class="button primary" data-stage-target="3" data-i18n="prepareReport">جهّز تقرير الدعم</button>
+      </div>
+    </section>
+
+    <section class="stage-panel" data-stage="3" aria-labelledby="report-title" hidden>
+      <div class="stage-heading">
+        <p class="stage-kicker" data-i18n="stage3Kicker">المرحلة 3 من 3</p>
+        <h2 id="report-title" data-i18n="reportTitle">تقريرك جاهز</h2>
+        <p data-i18n="reportText">انسخه كما هو، أو أضف تفاصيل اختيارية إذا كانت ستساعد فريق الدعم.</p>
+      </div>
+      <details class="quiet-details report-details">
+        <summary data-i18n="optionalDetails">أضف تفاصيل اختيارية</summary>
+        <form class="report-form">
+          <div class="field"><label for="site-url" data-i18n="siteUrlLabel">رابط الموقع أو الصفحة</label><input id="site-url" type="url" inputmode="url" placeholder="https://example.com/page" dir="ltr" autocomplete="url"></div>
+          <div class="field"><label for="browser-info" data-i18n="browserLabel">المتصفح والجهاز</label><input id="browser-info" type="text" data-i18n-placeholder="browserPlaceholder" placeholder="مثال: Chrome على Windows" autocomplete="off"></div>
+          <div class="field"><label for="error-message" data-i18n="errorLabel">رسالة الخطأ كما ظهرت</label><textarea id="error-message" rows="3" data-i18n-placeholder="errorPlaceholder" placeholder="انسخ نص الخطأ فقط"></textarea></div>
+          <div class="field"><label for="tried-notes" data-i18n="notesLabel">خطوات إضافية جرّبتها</label><textarea id="tried-notes" rows="3" data-i18n-placeholder="notesPlaceholder" placeholder="مثال: جرّبت نافذة خاصة ومسحت الكاش"></textarea></div>
+        </form>
+      </details>
+      <div class="field report-preview"><label for="report-output" data-i18n="reportPreview">معاينة التقرير</label><textarea id="report-output" rows="15" readonly dir="auto"></textarea></div>
+      <div class="stage-actions report-actions">
+        <button type="button" class="button secondary" data-stage-target="2" data-i18n="backChecks">رجوع للفحوصات</button>
+        <button class="button primary" id="copy-report" type="button" data-i18n="copyReport">انسخ التقرير</button>
+        <button class="button secondary" id="download-report" type="button" data-i18n="downloadReport">نزّل ملف .md</button>
+      </div>
+      <p class="form-status" id="report-status" role="status"></p>
+      <p class="privacy-line" data-i18n="reportPrivacy">التقرير يُنشأ على جهازك. الصفحة لا ترسله لأي جهة.</p>
+    </section>
+
+    <details id="arabic-tests" class="secondary-section">
+      <summary><span><strong data-i18n="arabicTestsTitle">اختبار العربي وRTL</strong><small data-i18n="arabicTestsSmall">قسم جانبي لفحص الشات بعد تفعيل Site Key</small></span></summary>
+      <div class="secondary-body">
+        <p data-i18n="arabicTestsText">جرّب الأسئلة في الشات، ثم سجّل النتيجة في قائمة القبول.</p>
+        <div id="arabic-case-grid" class="case-grid"></div>
+        <section class="acceptance" aria-labelledby="acceptance-title">
+          <div class="checks-heading"><h3 id="acceptance-title" data-i18n="acceptanceTitle">قائمة القبول</h3><p class="form-status" id="arabic-score" role="status"></p></div>
+          <div id="arabic-checklist" class="arabic-checklist"></div>
+        </section>
+      </div>
+    </details>
+
+    <details class="secondary-section">
+      <summary><span><strong data-i18n="aboutTitle">عن هذه الأداة وحدودها</strong><small data-i18n="aboutSmall">كيف يعمل الشات، وما الذي لا تفعله الصفحة</small></span></summary>
+      <div class="secondary-body notes">
+        <section>
+          <h3 data-i18n="howChatTitle">كيف يعمل الشات؟</h3>
+          <p data-i18n="howChat1">بعد إضافة Site Key صالح يظهر شات AI Connect. الشات مربوط بأدوات محلية من الصفحة لعرض مواضيع التشخيص وخطواتها وبناء ملخص دعم.</p>
+          <p data-i18n="howChat2">الإجابة تعمل بحساب الذكاء الاصطناعي الخاص بالزائر عبر AI Wallet أو خيارات TensorPass، ولا تحتاج الصفحة إلى مفتاح API خاص.</p>
+        </section>
+        <section>
+          <h3 data-i18n="limitsTitle">حدود الأداة</h3>
+          <ul class="plain-list">
+            <li data-i18n="limit1">دليل تشخيص أولي، وليس بديلاً عن دعم TensorPass الرسمي.</li>
+            <li data-i18n="limit2">لا تفحص موقعاً خارجياً تلقائياً ولا ترسل بيانات.</li>
+            <li data-i18n="limit3">لا تطلب كلمات سر أو مفاتيح خاصة.</li>
+            <li data-i18n="limit4">النتائج تعتمد على دقة الخطوات التي يجرّبها صاحب الموقع.</li>
+          </ul>
+        </section>
+      </div>
+    </details>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <p data-i18n="footerText">مشروع تجريبي مستقل لعرض مهارات الدعم الفني والتشخيص بالعربي.</p>
+      <a href="https://tensorpass.app/docs/modules/web-components" rel="noopener noreferrer" data-i18n="footerDocs">توثيق AI Connect Web Components</a>
+    </div>
+  </footer>
+
+  <div id="chat-mount"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
